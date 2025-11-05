@@ -1,33 +1,22 @@
-# Keaz frontend code challenge
+The dashboard is built using React and Recharts. There are two BarChart components, one for shopify revenue and another for contact increase so users can easily compare data. The percetages beneath the graphs displays the increase in percentages. The PieChart visualizes contact sources with interactive filtering and the LineChart represents contact trends over time, allowing users to hover over data points to see how numbers changed from last week to this week.
 
-Welcome, and thank you for your interest in joining our team as a Junior Frontend Developer!
+Challenges came up while making sure the dashboard stayed responsive and performed well with dynamic data updates. To solve this, I used window.innerWidth to adjust chart layouts so everything looks good on mobile(tested with iPhone 2nd gen) and computer (MacBook Pro inch 13) screen. Making the PieChart interactive while keeping it clear was another challenge. I added click-based filtering in the legend so users can toggle different data categories.
 
-We’re kicking off the process with a coding challenge. This helps us to quickly understand if our approaches to problem-solving, development and creativity are aligned. We know your time is valuable, and we respect that. This challenge is designed to take anywhere from two to four hours, depending on how much time you’d like to invest. Please approach it in a way that feels right to you. The requirements are meant as guidelines but feel free to make the challenge "yours", so if you want to hyper-focus on interactivity, are interested in building smooth animations, or care for the prettiest graphs you are invited to do so. The output should rather be a reflection of your abilities and interests than a "rational solution".
+Moreover, another challenge was to make it online. For Github, as the repository is private, it was not possible to make the webpage live. Therefore, I decided to use AWS EC2 instance. Please check my website at: https://keaz.neontimetravel.com/
 
-We’re excited to see how you think through problems and look forward to your solutions!
+To highlight change in revenue and contact percentages, I added an animated glow effect using useState and useEffect. Additionally, the email button is designed to improve accessibility and user support. When clicked, it automatically opens the user's default email client with a prefilled subject and message, making it easy to reach out for help without manual input. The next step would be adding real-time data updates :)
 
-## The Challenge
+To run the app on your pc:
 
-In this challenge, we provide a small working extract from our frontend containing just the base routes and a menubar. You are tasked with implementing the dashboard, featuring interactive visualizations  of metrics for customers to understand their Keaz performance. In order to reduce complexity, the data is directly returned from the `clientLoader` as JSON but in the same structure as if it were to come from the backend.
+1- Install the dependencies:
 
-The following tasks will ask you to build the dashboard with increasing complexity. Please read everything carefully before starting to avoid unnecessary refactoring. We are consciously not providing a Figma design to see what you come up with. Remember that the challenge is primarily about your ability to build. You are free to choose how you implement the tasks, you can build things more by yourself or use existing libraries. Just be sure to document your choices later. AI assisted systems, like Cursor, are totally fine, just be sure to own the main part of your work and be able to explain it. Have fun!
+npm install react react-dom react-router recharts react-icons tailwindcss
 
-### 1 - Visualize the metrics
+npm install --save-dev vite typescript @types/react @types/react-dom @react-router/dev @tailwindcss/vite vite-tsconfig-paths
 
-Start by using the data from the `useLoaderData` and visualize the four values in different ways. You can decide how to display them, but we would like to see at least one pie and one bar chart.
+2-Start development mode:
+npm run dev
 
-### 2 - Make it responsive
-
-We now want to make sure the site also work on mobile devices. Please adapt both the layout and metrics to work on smaller screens. Don't worry about too many break points, it's fine to have one for big and one for small screens.
-
-### 3 - Show trends
-
-Certain data has historical values included to show trends, eg. improvements over time. Adapt the visualizations to be able to show the difference on interaction, like mouse click. If possible, this is a great way to show your animation skills, just be sure to not over do it.
-
-### 4 - Document
-
-Write ~200 words about your approach to solve the challenge. You can focus your writing on how or why you implemented things, what was difficult or why you choose a certain design. Please save this in a formatted Markdown file called `solution.md`. We kindly ask you to write this yourself without using AI. Also include screenshots or a screencast of the dashboard running. Extra points if we can check the dashboard out live!
-
-## Submission
-
-Please create a private repository, do your changes on a separate branch and invite nicolas@keaz.app and cornelius@keaz.app to the repository. 
+3- If dependencies are missing or broken:
+rm -rf node_modules package-lock.json
+npm install
